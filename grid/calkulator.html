@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Simpel</title>
+
+    <!-- Menghubungkan file CSS eksternal -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Menambahkan library untuk petasan -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script type="text/javascript">
+        function hitung() {
+            var a1 = parseFloat(document.getElementById('ang1').value);
+            var a2 = parseFloat(document.getElementById('ang2').value);
+
+            if (isNaN(a1) || isNaN(a2)) {
+                reset();
+            } else {
+                var o = document.getElementById('operator');
+                var op = o.options[o.selectedIndex].value;
+                var hasil;
+
+                if (op == '+') {
+                    hasil = a1 + a2;
+                } else if (op == '-') {
+                    hasil = a1 - a2;
+                } else if (op == '*') {
+                    hasil = a1 * a2;
+                } else if (op == '/') {
+                    hasil = a1 / a2;
+                } else {
+                    hasil = 0;
+                    op = '?';
+                }
+
+                // Tampilkan "Hello World" terlebih dahulu
+                document.getElementById('row_hasil').style.display = '';
+                document.getElementById('hasil').innerHTML = "Hello World!";
+                
+                // Tunda menampilkan hasil selama 2 detik
+                setTimeout(function() {
+                    document.getElementById('hasil').innerHTML = a1 + ' ' + op + ' ' + a2 + ' = ' + hasil;
+                    
+                    // Menambahkan petasan saat hasil dihitung
+                    confetti({
+                        particleCount: 100,
+                        spread: 70,
+                        origin: { y: 0.6 }
+                    });
+
+                    // Mengubah background saat hasil keluar
+                    document.body.style.backgroundImage = "none";
+                    document.body.style.backgroundColor = "none";
+                }, 2000); // 2000 ms = 2 detik
+            }
+        }
+
+        function reset() {
+            document.getElementById("ang1").value = "";
+            document.getElementById("ang2").value = "";
+            document.getElementById("operator").value = "+";
+            document.getElementById("row_hasil").style.display = "none";
+
+            // Mengembalikan background ke gambar asli saat reset
+            document.body.style.backgroundImage = "url('https://indo1.id/wp-content/uploads/2023/06/WhatsApp-Image-2023-06-14-at-12.25.20.jpeg')";
+            document.body.style.backgroundColor = "url('https://4.bp.blogspot.com/-RDJHGgXNaTM/V9ZB_w4I6zI/AAAAAAAAABI/ZNI628mA1tEp_Czvg2GUx55a0QpnuwTywCK4B/s1600/1-9-gunung-favorit-jateng.jpg')";
+        }
+    </script>
+</head>
+<body>
+    <h2>Kalkulator Simpel🥰</h2>
+    <table border="1" width="30%">
+        <tr>
+            <td>Angka1</td>
+            <td><input type="text" id="ang1"></td>
+        </tr>
+        <tr>
+            <td>Angka2</td>
+            <td><input type="text" id="ang2"></td>
+        </tr>
+        <tr>
+            <td>Operator</td>
+            <td><select id="operator">
+                <option value="+">Tambah</option>
+                <option value="-">Kurang</option>
+                <option value="*">Kali</option>
+                <option value="/">Bagi</option>
+            </select></td>
+        </tr>
+
+        <tr id="row_hasil" style="display: none;">
+            <td>Hasil</td>
+            <td><span id="hasil"></span></td>
+        </tr>
+
+        <tr>
+            <td colspan="2">
+                <button onclick="hitung()">Hitung</button>
+                <button onclick="reset()">Reset</button>
+            </td>
+        </tr>
+    </table>
+    
+</body>
+</html>

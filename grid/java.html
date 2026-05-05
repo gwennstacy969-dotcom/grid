@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajae Js</title>
+</head>
+<body>
+    <p id="array"></p>
+    <p id="array2"></p>
+    <p id="coba">Selamat Siang</p>
+    <script>
+        const snack=["Taro","Cheeetod","Happytod"];
+        document.getElementById("array").innerHTML=snack;
+
+        drink=["Teh Sisri","Cimory","Bintang"];
+        var drink;
+
+        document.getElementById("array2").innerHTML=drink[0];
+
+        if(new Date().getHours() < 12){
+            document.getElementById("coba").innerHTML="Selamat Siang"
+        }
+    </script>
+</body>
+</html>

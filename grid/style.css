@@ -1,0 +1,65 @@
+body {
+    background-image: url('https://indo1.id/wp-content/uploads/2023/06/WhatsApp-Image-2023-06-14-at-12.25.20.jpeg');
+    background-size: cover;
+    background-position: center;
+    font-family: Arial, sans-serif;
+    color: white;
+    transition: background-color 1s ease; /* Animasi transisi untuk background */
+}
+
+h2 {
+    text-align: center;
+    margin-top: 20px;
+    color: #fff;
+}
+
+table {
+    margin: 50px auto;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.7); /* Warna latar belakang tabel transparan */
+    border-radius: 10px;
+    color: white;
+    animation: rgbShadow 3s infinite; /* Animasi shadow berubah-ubah */
+}
+
+td {
+    padding: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #4CAF50; /* Hijau */
+    color: white;
+    font-size: 16px;
+    transition: transform 0.3s, box-shadow 0.3s; /* Tambahkan transisi untuk shadow */
+    animation: rgbShadow 3s infinite; /* Animasi shadow berubah-ubah */
+}
+
+button:active {
+    transform: scale(0.95); /* Tombol mengecil saat ditekan */
+}
+
+button:hover {
+    background-color: #45a049;
+    box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.5); /* Shadow putih saat hover untuk efek tambahan */
+}
+
+/* Animasi RGB untuk shadow */
+@keyframes rgbShadow {
+    0% {
+        box-shadow: 0px 0px 15px rgba(255, 0, 0, 0.6), 0px 0px 30px rgba(255, 0, 0, 0.8); /* Shadow merah */
+    }
+    33% {
+        box-shadow: 0px 0px 15px rgba(0, 255, 0, 0.6), 0px 0px 30px rgba(0, 255, 0, 0.8); /* Shadow hijau */
+    }
+    66% {
+        box-shadow: 0px 0px 15px rgba(0, 0, 255, 0.6), 0px 0px 30px rgba(0, 0, 255, 0.8); /* Shadow biru */
+    }
+    100% {
+        box-shadow: 0px 0px 15px rgba(255, 0, 0, 0.6), 0px 0px 30px rgba(255, 0, 0, 0.8); /* Kembali ke merah */
+    }
+}
